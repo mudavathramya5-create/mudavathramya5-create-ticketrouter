@@ -1,0 +1,7 @@
+services:
+  ticketrouter:
+    build: .
+    container_name: ticketrouter-app
+    ports:
+      - "8000:8000"
+    restart: unless-stopped

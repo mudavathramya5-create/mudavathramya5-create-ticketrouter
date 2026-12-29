@@ -1,26 +1,15 @@
-
 FROM python:3.11-slim
 
 WORKDIR /app
 
-ENV PYTHONUNBUFFERED=1
-ENV PYTHONDONTWRITEBYTECODE=1
-
-# Install application dependencies
+COPY requirements.txt .
 COPY requirements-serve.txt .
 
+RUN pip install --no-cache-dir -r requirements.txt
 RUN pip install --no-cache-dir -r requirements-serve.txt
 
-# Install CPU-only PyTorch
-RUN pip install --no-cache-dir \
-    torch --index-url https://download.pytorch.org/whl/cpu
+COPY . .
 
-# Copy backend and model source code
-COPY app/ ./app/
-COPY src/ ./src/
+EXPOSE 8000
 
-# Production model files are supplied by GitHub Actions
-COPY models/ ./models/
-
-# Render provides PORT at runtime
-CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}"]
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
