@@ -72,10 +72,10 @@ stages:
     outs:
     - path: metrics/fasttext.json
       hash: md5
-      md5: 5b65071036f27548607601b6a70a3da4
+      md5: f9bed9b9c1c7472672219179d29b7263
       size: 237
     - path: models
       hash: md5
-      md5: 636ce4caa2dffefa7ce92ec5976d8329.dir
+      md5: 37fc078c26df85790674e42930aa3a11.dir
       size: 81858027
       nfiles: 4
